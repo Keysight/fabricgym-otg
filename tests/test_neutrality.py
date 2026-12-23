@@ -7,7 +7,9 @@ BANNED = re.compile(
     re.I,
 )
 # The repository's own address, in pyproject.toml's [project.urls], names its owner.
-OWN_URL = re.compile(r'^(Homepage|Repository|Issues) = "https://github\.com/Keysight/fabricgym-otg[/"]')
+OWN_URL = re.compile(
+    r'^(Homepage|Repository|Issues) = "https://github\.com/Keysight/fabricgym-otg[/"]'
+)
 SCANNED = ["fabricgym_otg", "tests", "README.md", "pyproject.toml", "justfile"]
 
 
