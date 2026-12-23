@@ -1,0 +1,4 @@
+data_size_bytes,collective,iterations,avg_collective_time_ms,algo_bw_gbps,bus_bw_gbps,ideal_percentage,pfc_rx,ecn_ce_rx,frames_retx,total_time_s,duty_cycle_percentage
+33570816,ALL_TO_ALL-1,6,0.46816668,71.70698,47.80465,97.06827,0,0,0,0.003063,91.70747
+134234112,ALL_TO_ALL-3,6,1.8425,72.85433,48.56956,98.62136,0,0,0,0.011309,97.754
+536887296,ALL_TO_ALL-5,6,7.3341665,73.20359,48.80239,99.09412,0,0,0,0.04426,99.42386

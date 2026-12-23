@@ -1,0 +1,122 @@
+[project]
+name = "fabricgym-otg"
+version = "1.0.0"
+description = "Open Traffic Generator (OTG) workloads and response model for fabricgym"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.12"
+dependencies = [
+    "fabricgym>=1.0.0",
+    # 1.70.0 is the first release with Rocev2DataTraffic (per-port DSCP/ECN
+    # data traffic). The cap excludes the internal 2.x
+    # pre-release builds, which carry the earlier bindings model and sort
+    # higher. A later build may accept more values; the usage guide lists
+    # those of one build.
+    "snappi>=1.70.0,<2",
+    "pandas",
+    "pydantic>=2.14.3",
+    "structlog>=26.1",
+]
+
+[project.entry-points."fabricgym.namespace"]
+otg = "fabricgym_otg"
+
+[project.entry-points."fabricgym.docs"]
+docs = "fabricgym_otg.docs"
+
+[project.entry-points."fabricgym.roles"]
+otg = "fabricgym_otg._roles:ROLES"
+
+[project.entry-points."fabricgym.sources"]
+otg_ccl = "fabricgym_otg.ccl._reporting:SOURCES"
+otg_ccl_report = "fabricgym_otg.ccl._report_sources:SOURCES"
+
+[project.entry-points."fabricgym.site_files"]
+otg = "fabricgym_otg.site_files:site_files"
+
+[project.entry-points."fabricgym.workloads"]
+ccl = "fabricgym_otg.ccl:workload_definition"
+
+[project.entry-points."fabricgym.methodologies"]
+ccl_size_sweep = "fabricgym_otg.ccl.methodology:METHODOLOGY"
+
+[project.entry-points."fabricgym.reports"]
+otg_ccl_sweep = "fabricgym_otg.ccl._report:REPORT"
+
+[project.urls]
+Homepage = "https://github.com/Keysight/fabricgym-otg"
+Repository = "https://github.com/Keysight/fabricgym-otg"
+Issues = "https://github.com/Keysight/fabricgym-otg/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["fabricgym_otg"]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.10",
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "pytest-cov>=4.0",
+    "ruff==0.17.3",
+    "pre-commit>=3.5",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "TID", # flake8-tidy-imports
+]
+ignore = [
+    "E501",  # line too long (handled by formatter)
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["fabricgym_otg"]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"fabricgym._domain".msg = "use the public fabricgym namespaces"
+"fabricgym._application".msg = "use the public fabricgym namespaces"
+"fabricgym._infrastructure".msg = "use the public fabricgym namespaces"
+"fabricgym._cli".msg = "use the public fabricgym namespaces"
+"fabricgym._config".msg = "use the public fabricgym namespaces"
+"fabricgym._utils".msg = "use the public fabricgym namespaces"
+"fabricgym._validation".msg = "use the public fabricgym namespaces"
+"fabricgym._reporting".msg = "use the public fabricgym namespaces"
+"fabricgym._visualization".msg = "use the public fabricgym namespaces"
+"fabricgym._analysis".msg = "use the public fabricgym namespaces"
+
+[tool.mypy]
+python_version = "3.12"
+warn_unused_configs = true
+warn_return_any = true
+warn_redundant_casts = true
+disallow_untyped_defs = false
+ignore_missing_imports = true
+# fabricgym's models are pydantic; without the plugin mypy misreads their
+# Field(...) defaults as required arguments. Matches fabricgym's own config.
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = "fabricgym_otg.*"
+check_untyped_defs = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "unit: Unit tests (fast, no external dependencies)",
+]

@@ -1,0 +1,86 @@
+{
+  "ports": [
+    {
+      "name": "rank0-port",
+      "location": "10.1.1.1;11"
+    },
+    {
+      "name": "rank1-port",
+      "location": "10.1.1.2;12"
+    }
+  ],
+  "devices": [
+    {
+      "name": "host1-device",
+      "ethernets": [
+        {
+          "name": "rank0-eth",
+          "connection": {
+            "choice": "port_name",
+            "port_name": "rank0-port"
+          },
+          "mtu": 9000,
+          "ipv4_addresses": [
+            {
+              "name": "rank0-ipv4",
+              "address": "10.21.1.2",
+              "prefix": 30,
+              "gateway": "10.21.1.1"
+            }
+          ]
+        }
+      ],
+      "rocev2": {
+        "ipv4_interfaces": [
+          {
+            "ipv4_name": "rank0-ipv4"
+          }
+        ]
+      }
+    },
+    {
+      "name": "host2-device",
+      "ethernets": [
+        {
+          "name": "rank1-eth",
+          "connection": {
+            "choice": "port_name",
+            "port_name": "rank1-port"
+          },
+          "mtu": 9000,
+          "ipv4_addresses": [
+            {
+              "name": "rank1-ipv4",
+              "address": "10.22.1.2",
+              "prefix": 30,
+              "gateway": "10.22.1.1"
+            }
+          ]
+        }
+      ],
+      "rocev2": {
+        "ipv4_interfaces": [
+          {
+            "ipv4_name": "rank1-ipv4"
+          }
+        ]
+      }
+    }
+  ],
+  "collective_communications": {
+    "infrastructure": {
+      "choice": "simple_implicit",
+      "simple_implicit": {
+        "xpu_interconnect_bandwidth_gbps": 0
+      }
+    },
+    "workload": {
+      "choice": "single_collective",
+      "single_collective": {
+        "transport": {
+          "choice": "rocev2"
+        }
+      }
+    }
+  }
+}

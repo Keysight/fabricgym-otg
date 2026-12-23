@@ -1,0 +1,280 @@
+{
+  "schema_version": "0.20.0",
+  "id": 216,
+  "run_id": "2026-11-18T12-46-30",
+  "run_name": "live-fabric_ccl_32-128-512mb",
+  "timestamp": "2026-11-18T20:46:34.155149+00:00",
+  "git_sha": null,
+  "environment": {
+    "python_version": "3.13.13",
+    "fabricgym_version": "0.20.0",
+    "docker_version": "Docker version 29.6.2, build dfc4efb",
+    "containerlab_version": "version: 0.77.0",
+    "kernel_version": "6.8.0-147-generic",
+    "platform": "Linux",
+    "plugins": [
+      {
+        "name": "fabricgym-otg",
+        "version": "0.1.0.dev0",
+        "editable": true
+      }
+    ]
+  },
+  "context": {
+    "description": null,
+    "purpose": null,
+    "notes": null,
+    "operator": null,
+    "related_runs": []
+  },
+  "metrics": {
+    "type": "sweep",
+    "sweep_dimension": "message_size",
+    "sweep_summary": {
+      "jct_mean": 0.0028493666666666666,
+      "jct_median": 0.0018425000000000002,
+      "jct_p95": 0.0066021,
+      "jct_min": 0.00046816666666666664,
+      "jct_max": 0.007334166666666667,
+      "throughput_mean_gbps": 387.3565013333333,
+      "bandwidth_utilization_mean_pct": null
+    },
+    "sweep_results": [
+      {
+        "message_size_mb": 32.015625,
+        "repetitions": 6,
+        "jct_mean": 0.00046816666666666664,
+        "jct_min": 0.000467,
+        "jct_max": 0.00047099999999999996,
+        "throughput_gbps": 382.44094666666666,
+        "effective_bandwidth_gbps": 382.44094666666666,
+        "total_data_transferred_bytes": null,
+        "bandwidth_utilization_pct": null,
+        "jct_std": 1.6020819787596923e-06,
+        "jct_cv_pct": 0.3422033418497029,
+        "ci_95_lower": 0.00046648538474012115,
+        "ci_95_upper": 0.00046984794859321213,
+        "passes_repeatability": true,
+        "jct_median": 0.00046750000000000003,
+        "outlier_count": 0,
+        "data_quality": "OK",
+        "distribution_flag": "NORMAL",
+        "sampling_mode": null,
+        "jct_samples": [
+          0.00047099999999999996,
+          0.000467,
+          0.00046800000000000005,
+          0.000467,
+          0.000467,
+          0.00046899999999999996
+        ]
+      },
+      {
+        "message_size_mb": 128.015625,
+        "repetitions": 6,
+        "jct_mean": 0.0018425000000000002,
+        "jct_min": 0.00184,
+        "jct_max": 0.001846,
+        "throughput_gbps": 388.55694666666665,
+        "effective_bandwidth_gbps": 388.55694666666665,
+        "total_data_transferred_bytes": null,
+        "bandwidth_utilization_pct": null,
+        "jct_std": 2.2583179581272546e-06,
+        "jct_cv_pct": 0.12256813884001382,
+        "ci_95_lower": 0.0018401300406485242,
+        "ci_95_upper": 0.0018448699593514761,
+        "passes_repeatability": true,
+        "jct_median": 0.0018419999999999999,
+        "outlier_count": 0,
+        "data_quality": "OK",
+        "distribution_flag": "NORMAL",
+        "sampling_mode": null,
+        "jct_samples": [
+          0.00184,
+          0.0018440000000000002,
+          0.001841,
+          0.001846,
+          0.001843,
+          0.001841
+        ]
+      },
+      {
+        "message_size_mb": 512.015625,
+        "repetitions": 6,
+        "jct_mean": 0.007334166666666667,
+        "jct_min": 0.007327,
+        "jct_max": 0.007343,
+        "throughput_gbps": 390.41928,
+        "effective_bandwidth_gbps": 390.41928,
+        "total_data_transferred_bytes": null,
+        "bandwidth_utilization_pct": null,
+        "jct_std": 5.419102016631992e-06,
+        "jct_cv_pct": 0.07388844926665594,
+        "ci_95_lower": 0.007328479667874181,
+        "ci_95_upper": 0.0073398536654591525,
+        "passes_repeatability": true,
+        "jct_median": 0.007332999999999999,
+        "outlier_count": 1,
+        "data_quality": "OK",
+        "distribution_flag": "NORMAL",
+        "sampling_mode": null,
+        "jct_samples": [
+          0.007332,
+          0.007333999999999999,
+          0.007343,
+          0.007332,
+          0.007337,
+          0.007327
+        ]
+      }
+    ],
+    "fct_samples": [
+      0.00047099999999999996,
+      0.000467,
+      0.00046800000000000005,
+      0.000467,
+      0.000467,
+      0.00046899999999999996,
+      0.00184,
+      0.0018440000000000002,
+      0.001841,
+      0.001846,
+      0.001843,
+      0.001841,
+      0.007332,
+      0.007333999999999999,
+      0.007343,
+      0.007332,
+      0.007337,
+      0.007327
+    ],
+    "raw_metrics": {
+      "jct_seconds": 0.0028493666666666666,
+      "throughput_gbps": 387.35650133333337,
+      "effective_bandwidth_gbps": 387.35650133333337,
+      "total_data_transferred_bytes": null,
+      "bandwidth_utilization_pct": null
+    },
+    "is_sweep": true
+  },
+  "comparison_fingerprint": {
+    "topology_hash": "2f1e4d2106cc68c0",
+    "workload_hash": "44136fa355b3678a",
+    "config_hash": "0742b1cd5b65b7b8",
+    "baseline_compatible": true
+  },
+  "tags": {
+    "fabric": "live-fabric",
+    "hosts": 3,
+    "topology_type": "physical-l2",
+    "telemetry_sources": "prometheus,gnmic,otel",
+    "workload": "ccl",
+    "descriptive_name": "live-fabric_ccl_32-128-512mb"
+  },
+  "topology": {
+    "name": "live-fabric",
+    "type": "physical-l2",
+    "measured_bandwidth_gbps": null
+  },
+  "workload": {},
+  "artifacts": {
+    "plugins": {
+      "otg.ccl": {
+        "schema_version": "1.0.0",
+        "trials": [
+          {
+            "tag": "otg-sweep",
+            "files": {
+              "summary": "artifacts/otg-sweep_summary.csv",
+              "iteration": "artifacts/otg-sweep_iteration.csv",
+              "flows": "artifacts/otg-sweep_flows.csv",
+              "qpairs": "artifacts/otg-sweep_qpairs.csv",
+              "ports": "artifacts/otg-sweep_ports.csv"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "plugin_artifacts": {
+    "otg.ccl.snappi_version": {
+      "value": "2.35.19+1",
+      "name": "snappi Version",
+      "show_in_results_show": true
+    },
+    "otg.ccl.collective_algorithm": {
+      "value": "all_to_all_parallel",
+      "name": "Collective Algorithm",
+      "show_in_results_show": true
+    },
+    "otg.ccl.ethernet_mtu": {
+      "value": "9000",
+      "name": "Ethernet MTU",
+      "show_in_results_show": false
+    },
+    "otg.ccl.ib_mtu": {
+      "value": "4096",
+      "name": "RoCEv2 IB MTU",
+      "show_in_results_show": true
+    },
+    "otg.ccl.platform_type": {
+      "value": "hardware",
+      "name": "Platform Type",
+      "show_in_results_show": true
+    },
+    "otg.ccl.server_warnings": {
+      "value": "set_config: iteration_delay of 100 us is not a whole number of milliseconds and was rounded down to 0 ms; set_config: Configuring Trial; set_config: Trial Configuration completed successfully",
+      "name": "Server Warnings",
+      "show_in_results_show": true
+    }
+  },
+  "telemetry_timing": {
+    "prometheus_start_ms": 1795034792989,
+    "prometheus_stop_ms": 1795034957970,
+    "prometheus_duration_ms": 164981,
+    "prometheus_start_iso": "2026-11-18T12:46:32.989000-08:00",
+    "prometheus_stop_iso": "2026-11-18T12:49:17.970000-08:00"
+  },
+  "timing": {
+    "start_time": "2026-11-18T20:46:34.155149+00:00",
+    "end_time": "2026-11-18T20:49:17.970095+00:00",
+    "duration_seconds": 163.814946
+  },
+  "validation": {
+    "status": "VALID",
+    "errors": []
+  },
+  "telemetry_export_status": "success",
+  "telemetry_otel": {
+    "status": "ok",
+    "schema_version": 1,
+    "collector_version": "0.162.0",
+    "collector_image": "otel/opentelemetry-collector-contrib:0.162.0",
+    "endpoint": "http://127.0.0.1:48001",
+    "signals": {
+      "metrics": {
+        "accepted": 0,
+        "spooled": 0,
+        "decoded": 0,
+        "refused": 0
+      },
+      "logs": {
+        "accepted": 0,
+        "spooled": 0,
+        "decoded": 0,
+        "refused": 0
+      },
+      "traces": {
+        "accepted": 0,
+        "spooled": 0,
+        "decoded": 0,
+        "refused": 0
+      }
+    },
+    "tables": {},
+    "sinks": {}
+  },
+  "plugin_owners": {
+    "otg.ccl": "fabricgym-otg"
+  }
+}
